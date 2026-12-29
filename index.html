@@ -677,6 +677,21 @@
       }
     }
 
+    function formatVigencia(val) {
+      if (!val) return '31 Ene 2027';
+      const s = String(val).trim();
+      if (/^(Mon|Tue|Wed|Thu|Fri|Sat|Sun)\s/.test(s) || /^\d{4}-\d{2}-\d{2}/.test(s)) {
+        const d = new Date(s);
+        if (!isNaN(d.getTime())) {
+          // Add 12h buffer if midnight UTC shifted back 1 day in VET
+          const safe = new Date(d.getTime() + 12 * 3600 * 1000);
+          const months = ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 'Jul', 'Ago', 'Sep', 'Oct', 'Nov', 'Dic'];
+          return safe.getUTCDate() + ' ' + months[safe.getUTCMonth()] + ' ' + safe.getUTCFullYear();
+        }
+      }
+      return s;
+    }
+
     function applyInviteData(inv) {
       currentInvite = inv;
       const isUsed = String(inv.estado || '').toLowerCase() === 'canjeada';
@@ -688,7 +703,7 @@
       document.getElementById('ticketCodePill').textContent = 'Pase VIP · ' + inv.codigo;
       document.getElementById('ticketName').textContent = inv.nombre;
       document.getElementById('ticketStore').textContent = inv.supermercado || '';
-      document.getElementById('ticketVigencia').textContent = 'Hasta ' + (inv.vigencia || '31 Ene 2027');
+      document.getElementById('ticketVigencia').textContent = 'Hasta ' + formatVigencia(inv.vigencia);
 
       const tBadge = document.getElementById('ticketBadge');
       const qrWrap = document.getElementById('qrWrap');
@@ -755,7 +770,7 @@
         return;
       }
       try {
-        const res = await fetch(API_URL + '?action=get&c=' + encodeURIComponent(code));
+        const res = await fetch(API_URL + '?action=get&codigo=' + encodeURIComponent(code));
         const json = await res.json();
         if (!json.ok || !json.data) {
           document.getElementById('errorMsg').textContent = json.error || 'No encontramos esta invitación.';

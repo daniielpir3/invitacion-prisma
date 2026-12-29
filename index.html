@@ -89,14 +89,15 @@
 
     /* Cover */
     .cover-body {
-      padding: 24px 22px 26px;
+      padding: 24px 20px 26px;
       text-align: center;
     }
     .duo-grid {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 14px;
       align-items: end;
+      padding: 0 6px;
       margin-bottom: 18px;
     }
     .duo-col {
@@ -107,24 +108,22 @@
     }
     .logo-img {
       width: 100%;
-      max-width: 152px;
+      max-width: 142px;
       height: auto;
       object-fit: contain;
-      margin-bottom: 6px;
+      margin-bottom: 8px;
     }
     .mascot-freezer {
-      max-width: 96%;
-      max-height: 136px;
-      width: auto;
+      width: 100%;
+      max-width: 124px;
       height: auto;
       object-fit: contain;
       filter: drop-shadow(0 6px 10px rgba(55, 37, 19, 0.14));
       animation: gentleFloat 3.6s ease-in-out infinite;
     }
     .mascot-squirrel {
-      max-width: 94%;
-      max-height: 120px;
-      width: auto;
+      width: 100%;
+      max-width: 130px;
       height: auto;
       object-fit: contain;
       margin-bottom: 4px;

@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Control Cortesías VIP · Alimentos Prisma</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poetsen+One&family=Source+Sans+3:wght@400;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --red: #E84C33;
+      --red-dark: #C23A23;
+      --red-soft: #FDECE8;
+      --yellow: #E8DC27;
+      --yellow-soft: #FBF7D2;
+      --cocoa: #372513;
+      --ink: #2A221C;
+      --muted: #6B5C4E;
+      --subtle: #8A7968;
+      --cream: #F7F5F2;
+      --line: #ECE7E1;
+      --white: #FFFFFF;
+      --ok-bg: #E6F6EC;
+      --ok-ink: #166534;
+      --wa: #16A34A;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Source Sans 3', system-ui, -apple-system, sans-serif;
+      background: var(--cream);
+      color: var(--ink);
+      min-height: 100dvh;
+      padding-bottom: 40px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .font-display {
+      font-family: 'Poetsen One', 'Arial Rounded MT Bold', system-ui, sans-serif;
+      font-weight: 400;
+    }
+
+    .hidden { display: none !important; }
+
+    /* Top Brand Bar */
+    .topbar {
+      background: var(--red);
+      color: var(--white);
+      padding: 16px 18px;
+      border-bottom: 4px solid var(--yellow);
+    }
+    .topbar-inner {
+      max-width: 680px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .topbar h1 {
+      font-size: 20px;
+      letter-spacing: 0.01em;
+    }
+    .topbar p {
+      font-size: 12.5px;
+      opacity: 0.92;
+    }
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.16);
+      color: var(--white);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      border-radius: 10px;
+      padding: 7px 12px;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .wrap {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 18px 16px;
+    }
+
+    /* Login Card */
+    .login-card {
+      max-width: 380px;
+      margin: 48px auto 0;
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: 28px 24px;
+      text-align: center;
+      box-shadow: 0 10px 28px rgba(55, 37, 19, 0.07);
+    }
+    .login-logos {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+    .login-logos img {
+      height: 36px;
+      width: auto;
+      object-fit: contain;
+    }
+
+    /* KPI Row */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    .kpi {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 13px 12px;
+      text-align: center;
+    }
+    .kpi-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--subtle);
+    }
+    .kpi-val {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--cocoa);
+      margin-top: 2px;
+      font-variant-numeric: tabular-nums;
+    }
+    .kpi-val.ok { color: var(--ok-ink); }
+    .kpi-val.red { color: var(--red-dark); }
+
+    /* Cards & Forms */
+    .panel {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 18px;
+      margin-bottom: 18px;
+    }
+    .panel-title {
+      font-size: 17px;
+      color: var(--cocoa);
+      margin-bottom: 12px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    @media (max-width: 520px) {
+      .form-grid { grid-template-columns: 1fr; }
+    }
+    .field label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--cocoa);
+      margin-bottom: 5px;
+    }
+    .field input {
+      width: 100%;
+      background: var(--cream);
+      border: 1.5px solid #DED6CC;
+      border-radius: 12px;
+      padding: 11px 13px;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--ink);
+      outline: none;
+    }
+    .field input:focus {
+      border-color: var(--red);
+      background: var(--white);
+    }
+    .pin-input {
+      text-align: center;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace !important;
+      letter-spacing: 0.45em;
+      font-size: 18px !important;
+    }
+
+    .btn-primary {
+      width: 100%;
+      border: none;
+      border-radius: 13px;
+      padding: 13px 18px;
+      background: var(--red);
+      color: var(--white);
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.12s ease, opacity 0.15s ease;
+    }
+    .btn-primary:active:not(:disabled) { transform: scale(0.98); }
+    .btn-primary:disabled { opacity: 0.55; cursor: not-allowed; }
+
+    .err-msg {
+      color: var(--red-dark);
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    /* Filter Pills */
+    .hist-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .filters {
+      display: flex;
+      gap: 6px;
+    }
+    .pill {
+      border: 1px solid #DED6CC;
+      background: var(--cream);
+      color: var(--muted);
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .pill.active {
+      background: var(--cocoa);
+      color: var(--white);
+      border-color: var(--cocoa);
+    }
+
+    /* Invite Item Cards */
+    .list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .item {
+      background: var(--cream);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 14px;
+    }
+    .item-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+    .item-name {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--cocoa);
+      line-height: 1.2;
+    }
+    .item-sub {
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .code-tag {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--subtle);
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 7px;
+      padding: 2px 7px;
+      display: inline-block;
+      margin-right: 6px;
+    }
+    .badge {
+      flex-shrink: 0;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+    }
+    .badge-ok { background: var(--ok-bg); color: var(--ok-ink); }
+    .badge-used { background: var(--red-soft); color: var(--red-dark); }
+
+    .item-meta {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+    .item-meta strong { color: var(--cocoa); }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+    .btn-sm {
+      border: 1px solid #DED6CC;
+      background: var(--white);
+      color: var(--cocoa);
+      border-radius: 10px;
+      padding: 7px 11px;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .btn-wa {
+      background: var(--wa);
+      border-color: var(--wa);
+      color: var(--white);
+    }
+    .btn-del {
+      color: var(--red-dark);
+      border-color: #F2C5BC;
+      margin-left: auto;
+    }
+    .btn-del.confirm {
+      background: var(--red);
+      color: var(--white);
+      border-color: var(--red);
+    }
+
+    .empty {
+      text-align: center;
+      padding: 28px 16px;
+      color: var(--subtle);
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div>
+        <h1 class="font-display">Cortesías VIP</h1>
+        <p>Alimentos Prisma · Tequeños y Blinky</p>
+      </div>
+      <button id="btnRefresh" class="btn-ghost hidden" onclick="loadList()">Actualizar</button>
+    </div>
+  </header>
+
+  <main class="wrap">
+
+    <!-- LOGIN -->
+    <section id="viewLogin" class="login-card">
+      <div class="login-logos">
+        <img src="assets/logo-tequenos.png" alt="Tequeños" />
+        <img src="assets/logo-blinky.png" alt="Blinky" />
+      </div>
+      <h2 class="font-display" style="font-size: 21px; color: var(--cocoa); margin-bottom: 6px;">Panel de Control</h2>
+      <p style="font-size: 13.5px; color: var(--muted); margin-bottom: 18px;">Ingresa tu PIN para crear y ver tus cortesías.</p>
+
+      <div class="field" style="margin-bottom: 14px;">
+        <input id="loginPin" class="pin-input" type="password" inputmode="numeric" maxlength="4" placeholder="••••" onkeydown="if(event.key==='Enter') login()" />
+      </div>
+      <p id="loginErr" class="err-msg hidden"></p>
+      <button id="btnLogin" class="btn-primary" onclick="login()">Entrar</button>
+    </section>
+
+    <!-- DASHBOARD -->
+    <section id="viewApp" class="hidden">
+
+      <!-- KPIs -->
+      <div class="kpi-grid">
+        <div class="kpi">
+          <div class="kpi-label">Activas</div>
+          <div id="kpiActivas" class="kpi-val ok">0</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Canjeadas</div>
+          <div id="kpiCanjeadas" class="kpi-val red">0</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Consumo Total</div>
+          <div id="kpiMonto" class="kpi-val">$0</div>
+        </div>
+      </div>
+
+      <!-- NEW INVITE FORM -->
+      <div class="panel">
+        <h2 class="font-display panel-title">Crear nueva invitación</h2>
+        <div class="form-grid">
+          <div class="field">
+            <label for="fNombre">Nombre del gerente</label>
+            <input id="fNombre" type="text" placeholder="Ej. María González" />
+          </div>
+          <div class="field">
+            <label for="fSuper">Supermercado</label>
+            <input id="fSuper" type="text" placeholder="Ej. Garzón / Yuan Lin / Sujer" />
+          </div>
+        </div>
+        <div class="field" style="margin-bottom: 14px;">
+          <label for="fVigencia">Vigencia</label>
+          <input id="fVigencia" type="text" value="31 Ene 2027" />
+        </div>
+        <p id="createErr" class="err-msg hidden"></p>
+        <button id="btnCreate" class="btn-primary" onclick="crearInvitacion()">Crear invitación</button>
+      </div>
+
+      <!-- HISTORY LIST -->
+      <div class="panel">
+        <div class="hist-head">
+          <h2 class="font-display panel-title" style="margin-bottom: 0;">Histórico de cortesías</h2>
+          <div class="filters">
+            <button id="fltAll" class="pill active" onclick="setFilter('all')">Todas</button>
+            <button id="fltActiva" class="pill" onclick="setFilter('activa')">Activas</button>
+            <button id="fltCanjeada" class="pill" onclick="setFilter('canjeada')">Canjeadas</button>
+          </div>
+        </div>
+
+        <div id="listContainer" class="list">
+          <div class="empty">Cargando invitaciones...</div>
+        </div>
+      </div>
+
+    </section>
+
+  </main>
+
+  <script>
+    const API_URL = 'https://script.google.com/macros/s/AKfycbzLaD_Tbq7f8ZkEUaxW0S7UL7GhNlSAyhU358mXCZzWjbFJDhcbn8R6z83gdUAwNL3n/exec';
+    const BASE_WEB_URL = 'https://daniielpir3.github.io/invitacion-prisma/';
+
+    let adminPin = sessionStorage.getItem('prisma_vip_pin') || '';
+    let allItems = [];
+    let activeFilter = 'all';
+    let pendingDeleteCode = null;
+
+    async function apiPost(payload) {
+      const res = await fetch(API_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(payload)
+      });
+      return await res.json();
+    }
+
+    async function login() {
+      const pin = document.getElementById('loginPin').value.trim();
+      const err = document.getElementById('loginErr');
+      const btn = document.getElementById('btnLogin');
+      if (pin.length < 4) {
+        err.textContent = 'Ingresa tu PIN de 4 dígitos.';
+        err.classList.remove('hidden');
+        return;
+      }
+      err.classList.add('hidden');
+      btn.disabled = true;
+      btn.textContent = 'Verificando...';
+      try {
+        const json = await apiPost({ action: 'list', pin: pin });
+        if (!json.ok) {
+          err.textContent = json.error || 'PIN incorrecto.';
+          err.classList.remove('hidden');
+          btn.disabled = false;
+          btn.textContent = 'Entrar';
+          return;
+        }
+        adminPin = pin;
+        sessionStorage.setItem('prisma_vip_pin', pin);
+        allItems = json.items || [];
+        document.getElementById('viewLogin').classList.add('hidden');
+        document.getElementById('viewApp').classList.remove('hidden');
+        document.getElementById('btnRefresh').classList.remove('hidden');
+        renderAll();
+      } catch (e) {
+        err.textContent = 'Error de conexión. Intenta de nuevo.';
+        err.classList.remove('hidden');
+        btn.disabled = false;
+        btn.textContent = 'Entrar';
+      }
+    }
+
+    async function loadList() {
+      const btn = document.getElementById('btnRefresh');
+      btn.textContent = 'Cargando...';
+      try {
+        const json = await apiPost({ action: 'list', pin: adminPin });
+        if (json.ok) {
+          allItems = json.items || [];
+          renderAll();
+        }
+      } finally {
+        btn.textContent = 'Actualizar';
+      }
+    }
+
+    async function crearInvitacion() {
+      const nombre = document.getElementById('fNombre').value.trim();
+      const supermercado = document.getElementById('fSuper').value.trim();
+      const vigencia = document.getElementById('fVigencia').value.trim() || '31 Ene 2027';
+      const err = document.getElementById('createErr');
+      const btn = document.getElementById('btnCreate');
+
+      if (!nombre) {
+        err.textContent = 'Escribe el nombre del gerente.';
+        err.classList.remove('hidden');
+        return;
+      }
+
+      err.classList.add('hidden');
+      btn.disabled = true;
+      btn.textContent = 'Creando invitación...';
+
+      try {
+        const json = await apiPost({
+          action: 'create',
+          pin: adminPin,
+          nombre: nombre,
+          supermercado: supermercado,
+          vigencia: vigencia
+        });
+        if (!json.ok) {
+          err.textContent = json.error || 'No se pudo crear.';
+          err.classList.remove('hidden');
+          return;
+        }
+        document.getElementById('fNombre').value = '';
+        document.getElementById('fSuper').value = '';
+        allItems = json.items || [];
+        activeFilter = 'all';
+        renderAll();
+      } catch (e) {
+        err.textContent = 'Error de conexión. Intenta de nuevo.';
+        err.classList.remove('hidden');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Crear invitación';
+      }
+    }
+
+    async function borrarInvitacion(code) {
+      if (pendingDeleteCode !== code) {
+        pendingDeleteCode = code;
+        renderList();
+        return;
+      }
+      pendingDeleteCode = null;
+      const json = await apiPost({ action: 'delete', pin: adminPin, codigo: code });
+      if (json.ok) {
+        allItems = json.items || [];
+        renderAll();
+      }
+    }
+
+    function setFilter(f) {
+      activeFilter = f;
+      pendingDeleteCode = null;
+      document.getElementById('fltAll').classList.toggle('active', f === 'all');
+      document.getElementById('fltActiva').classList.toggle('active', f === 'activa');
+      document.getElementById('fltCanjeada').classList.toggle('active', f === 'canjeada');
+      renderList();
+    }
+
+    function copyLink(code, btnEl) {
+      const url = BASE_WEB_URL + '?c=' + encodeURIComponent(code);
+      navigator.clipboard.writeText(url).then(() => {
+        const orig = btnEl.textContent;
+        btnEl.textContent = '✓ Copiado';
+        setTimeout(() => { btnEl.textContent = orig; }, 1600);
+      });
+    }
+
+    function waUrl(item) {
+      const link = BASE_WEB_URL + '?c=' + encodeURIComponent(item.codigo);
+      const txt = 'Hola ' + item.nombre + ', de parte de todo el equipo de Alimentos Prisma y Blinky queremos agradecerte por todo tu apoyo este año y dejarte este detalle especial:\n\n' + link;
+      return 'https://wa.me/?text=' + encodeURIComponent(txt);
+    }
+
+    function renderAll() {
+      let activas = 0, canjeadas = 0, total = 0;
+      allItems.forEach(it => {
+        if (String(it.estado || '').toLowerCase() === 'canjeada') {
+          canjeadas++;
+          if (it.monto != null && !isNaN(it.monto)) total += Number(it.monto);
+        } else {
+          activas++;
+        }
+      });
+      document.getElementById('kpiActivas').textContent = activas;
+      document.getElementById('kpiCanjeadas').textContent = canjeadas;
+      document.getElementById('kpiMonto').textContent = '$' + total.toFixed(2).replace(/\.00$/, '');
+      renderList();
+    }
+
+    function esc(s) {
+      return String(s || '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    }
+
+    function renderList() {
+      const box = document.getElementById('listContainer');
+      const filtered = allItems.filter(it => {
+        const isUsed = String(it.estado || '').toLowerCase() === 'canjeada';
+        if (activeFilter === 'activa') return !isUsed;
+        if (activeFilter === 'canjeada') return isUsed;
+        return true;
+      });
+
+      if (!filtered.length) {
+        box.innerHTML = '<div class="empty">No hay cortesías en esta vista todavía.</div>';
+        return;
+      }
+
+      box.innerHTML = filtered.map(it => {
+        const isUsed = String(it.estado || '').toLowerCase() === 'canjeada';
+        const link = BASE_WEB_URL + '?c=' + encodeURIComponent(it.codigo);
+        const delConfirm = pendingDeleteCode === it.codigo;
+        const meta = isUsed
+          ? 'Canjeada el <strong>' + esc(it.fechaCanje || 'registrado') + '</strong>' + (it.monto != null ? ' · Monto: <strong>$' + Number(it.monto).toFixed(2) + '</strong>' : '')
+          : 'Vigencia: <strong>' + esc(it.vigencia || '31 Ene 2027') + '</strong>';
+
+        return `
+          <div class="item">
+            <div class="item-top">
+              <div>
+                <div class="item-name">${esc(it.nombre)}</div>
+                <div class="item-sub"><span class="code-tag">${esc(it.codigo)}</span>${esc(it.supermercado || 'Sin supermercado')}</div>
+              </div>
+              <span class="badge ${isUsed ? 'badge-used' : 'badge-ok'}">${isUsed ? '✓ CANJEADA' : '● ACTIVA'}</span>
+            </div>
+            <div class="item-meta">${meta}</div>
+            <div class="actions">
+              <a class="btn-sm btn-wa" href="${waUrl(it)}" target="_blank" rel="noopener">WhatsApp</a>
+              <button class="btn-sm" onclick="copyLink('${esc(it.codigo)}', this)">Copiar link</button>
+              <a class="btn-sm" href="${link}" target="_blank" rel="noopener">Ver tarjeta</a>
+              <button class="btn-sm btn-del ${delConfirm ? 'confirm' : ''}" onclick="borrarInvitacion('${esc(it.codigo)}')">
+                ${delConfirm ? '¿Seguro? Borrar' : 'Borrar'}
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // Auto-login if PIN already in session
+    if (adminPin) {
+      document.getElementById('loginPin').value = adminPin;
+      login();
+    }
+  </script>
+</body>
+</html>

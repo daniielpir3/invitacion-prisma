@@ -410,7 +410,8 @@
           </div>
           <div class="field">
             <label for="fSuper">Supermercado</label>
-            <input id="fSuper" type="text" placeholder="Ej. Garzón / Yuan Lin / Sujer" />
+            <input id="fSuper" type="text" list="clientesDatalist" placeholder="Elige o escribe el supermercado" autocomplete="off" />
+            <datalist id="clientesDatalist"></datalist>
           </div>
         </div>
         <div class="field" style="margin-bottom: 14px;">
@@ -655,6 +656,23 @@
         `;
       }).join('');
     }
+
+    // Cargar listado de clientes enviado desde la app de Alimentos Prisma (y recordarlo en localStorage)
+    (function initClientesList() {
+      const p = new URLSearchParams(window.location.search);
+      const raw = p.get('clientes');
+      let list = [];
+      if (raw) {
+        list = raw.split('|').map(s => s.trim()).filter(Boolean);
+        try { localStorage.setItem('prisma_vip_clientes', JSON.stringify(list)); } catch (_) {}
+      } else {
+        try { list = JSON.parse(localStorage.getItem('prisma_vip_clientes') || '[]'); } catch (_) {}
+      }
+      const dl = document.getElementById('clientesDatalist');
+      if (dl && list.length) {
+        dl.innerHTML = list.map(n => '<option value="' + esc(n) + '"></option>').join('');
+      }
+    })();
 
     // Auto-login if PIN already in session
     if (adminPin) {

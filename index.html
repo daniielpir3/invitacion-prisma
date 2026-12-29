@@ -175,16 +175,15 @@
     .ticket-strip {
       background: var(--red);
       color: var(--white);
-      padding: 11px 20px;
+      padding: 12px 20px;
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      font-size: 11px;
+      justify-content: center;
+      font-size: 13px;
       font-weight: 800;
-      letter-spacing: 0.13em;
+      letter-spacing: 0.16em;
       text-transform: uppercase;
     }
-    .ticket-strip span:last-child { color: var(--yellow); }
 
     .ticket-logos {
       padding: 14px 20px 12px;
@@ -534,7 +533,6 @@
     <section id="viewTicket" class="card hidden">
       <div class="ticket-strip">
         <span>Alimentos Prisma</span>
-        <span id="ticketCodePill">Pase VIP</span>
       </div>
 
       <div class="ticket-logos">
@@ -550,7 +548,6 @@
             <div id="ticketName" class="font-display guest-name"></div>
             <div id="ticketStore" class="guest-store"></div>
           </div>
-          <span id="ticketBadge" class="badge badge-ok">● VÁLIDA</span>
         </div>
 
         <div class="msg-card">
@@ -710,12 +707,10 @@
       document.getElementById('coverGreeting').textContent = 'Hola, ' + inv.nombre;
 
       // Ticket
-      document.getElementById('ticketCodePill').textContent = 'Pase VIP · ' + inv.codigo;
       document.getElementById('ticketName').textContent = inv.nombre;
       document.getElementById('ticketStore').textContent = inv.supermercado || '';
       document.getElementById('ticketVigencia').textContent = 'Hasta ' + formatVigencia(inv.vigencia);
 
-      const tBadge = document.getElementById('ticketBadge');
       const qrWrap = document.getElementById('qrWrap');
       const usedBanner = document.getElementById('ticketUsedBanner');
 
@@ -725,14 +720,10 @@
       renderQR(cajaUrl);
 
       if (isUsed) {
-        tBadge.textContent = '✓ CANJEADA';
-        tBadge.className = 'badge badge-used';
         qrWrap.style.opacity = '0.22';
         usedBanner.classList.remove('hidden');
         document.getElementById('ticketUsedMeta').textContent = inv.fechaCanje ? ('Usada el ' + inv.fechaCanje) : 'Esta cortesía ya fue utilizada.';
       } else {
-        tBadge.textContent = '● VÁLIDA';
-        tBadge.className = 'badge badge-ok';
         qrWrap.style.opacity = '1';
         usedBanner.classList.add('hidden');
       }
